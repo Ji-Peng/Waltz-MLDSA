@@ -1,0 +1,32 @@
+{
+  "name": "decompose_u_l44",
+  "num_gates": 311,
+  "num_wires": 334,
+  "and_count": 70,
+  "xor_count": 178,
+  "inv_count": 63,
+  "and_depth": 45,
+  "phase_and_counts": {
+    "decompose": 53,
+    "u_from_w0": 17
+  },
+  "inputs": [
+    {
+      "name": "w",
+      "width": 23,
+      "owner": "P0"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "w1",
+      "width": 6,
+      "receiver": "secret"
+    },
+    {
+      "name": "u",
+      "width": 18,
+      "receiver": "secret"
+    }
+  ]
+}

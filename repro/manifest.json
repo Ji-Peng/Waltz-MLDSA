@@ -1,0 +1,89 @@
+{
+  "artifact_version": "0.1.0",
+  "tolerances": {
+    "E": {"description": "exact equality (rounds, payload bytes, cost model, verifier acceptance)", "full": 0.0, "quick": 0.0},
+    "D": {"description": "seeded quantities (attempts/sig, offline bytes/att)", "full": 0.0, "quick": 0.10},
+    "R": {"description": "random means over attempts", "full": 0.15, "quick": 0.30},
+    "P": {"description": "propagation-bound WAN latencies (RTT >= 50 ms)", "full": 0.05, "quick": 0.10},
+    "C": {"description": "compute-bound timings (CPU, LAN, offline, FIPS 204)", "full": 0.15, "quick": 0.30}
+  },
+  "claims": [
+    {
+      "id": "C1_rounds",
+      "description": "Three online signing rounds per attempt",
+      "class": "E",
+      "metric": "online_rounds",
+      "level": 44,
+      "op": "eq",
+      "threshold": 3
+    },
+    {
+      "id": "C1_online_bytes_44",
+      "description": "ML-DSA-44 online payload <= 6,500 B per party per attempt",
+      "class": "E",
+      "metric": "online_payload_bytes_per_party_att",
+      "level": 44,
+      "op": "le",
+      "threshold": 6500
+    },
+    {
+      "id": "C1_online_bytes_65",
+      "description": "ML-DSA-65 online payload <= 8,500 B per party per attempt",
+      "class": "E",
+      "metric": "online_payload_bytes_per_party_att",
+      "level": 65,
+      "op": "le",
+      "threshold": 8500
+    },
+    {
+      "id": "C1_online_bytes_87",
+      "description": "ML-DSA-87 online payload <= 11,000 B per party per attempt",
+      "class": "E",
+      "metric": "online_payload_bytes_per_party_att",
+      "level": 87,
+      "op": "le",
+      "threshold": 11000
+    },
+    {
+      "id": "C2_verify_all",
+      "description": "100% of generated signatures pass unmodified FIPS 204 verifier",
+      "class": "E",
+      "metric": "verify_pass_rate",
+      "op": "eq",
+      "threshold": 1.0
+    },
+    {
+      "id": "C3_offline_vs_triptych_s64_44",
+      "description": "ML-DSA-44 s=64 offline traffic below Triptych all-in (same COT cost)",
+      "class": "D",
+      "metric": "offline_below_triptych_allin_s64",
+      "level": 44,
+      "op": "eq",
+      "threshold": 1
+    },
+    {
+      "id": "C4_wan50_latency_44",
+      "description": "ML-DSA-44 online median latency <= 500 ms on wan50 (50 ms RTT, 400 Mbps)",
+      "class": "P",
+      "metric": "wan50_online_ms_median",
+      "level": 44,
+      "op": "le",
+      "threshold": 500.0
+    }
+  ],
+  "expected_exact": {
+    "online_payload_bytes_per_party_att": {
+      "44": {"r1": 800, "r2": 2336, "r3": 2960, "total": 6096},
+      "65": {"r1": 800, "r2": 3552, "r3": 3696, "total": 8048},
+      "87": {"r1": 1056, "r2": 4352, "r3": 5168, "total": 10576}
+    }
+  },
+  "tables": [
+    {"id": "tab1_comparison", "paper_number": 1, "caption": "Comparison of two-party ML-DSA signing protocols (n = 2, ML-DSA-44)."},
+    {"id": "tab2_online_offline", "paper_number": 2, "caption": "Online and offline communication per ML-DSA parameter set."},
+    {"id": "tab3_cpu", "paper_number": 3, "caption": "CPU signing times and offline preprocessing cost."},
+    {"id": "tab6_scaling", "paper_number": 6, "caption": "Offline multi-worker scaling."},
+    {"id": "tab4_wan", "paper_number": 4, "caption": "Emulated WAN online signing latency across network profiles."},
+    {"id": "tab5_real", "paper_number": 5, "caption": "Real deployments: signing latency (ms) and offline cost."}
+  ]
+}

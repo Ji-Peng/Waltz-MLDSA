@@ -1,0 +1,31 @@
+{
+  "name": "cases_w_l65",
+  "num_gates": 62,
+  "num_wires": 81,
+  "and_count": 19,
+  "xor_count": 22,
+  "inv_count": 21,
+  "and_depth": 11,
+  "phase_and_counts": {
+    "cases": 19
+  },
+  "inputs": [
+    {
+      "name": "u",
+      "width": 19,
+      "owner": "joint-random"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "hi",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "lo",
+      "width": 1,
+      "receiver": "secret"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "name": "level_template_l87",
+  "num_gates": 2503,
+  "num_wires": 3140,
+  "and_count": 596,
+  "xor_count": 1454,
+  "inv_count": 453,
+  "and_depth": 92,
+  "phase_and_counts": {
+    "z_coeff": 118,
+    "z_one_hot": 22,
+    "w_coeff": 179,
+    "w_one_hot": 22,
+    "feq": 255
+  },
+  "inputs": [
+    {
+      "name": "ubar",
+      "width": 20,
+      "owner": "joint-random"
+    },
+    {
+      "name": "R",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "rz0",
+      "width": 9,
+      "owner": "P0"
+    },
+    {
+      "name": "rz1",
+      "width": 9,
+      "owner": "P1"
+    },
+    {
+      "name": "w0_share",
+      "width": 23,
+      "owner": "P0"
+    },
+    {
+      "name": "n1_share",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "rw0",
+      "width": 9,
+      "owner": "P0"
+    },
+    {
+      "name": "rw1",
+      "width": 9,
+      "owner": "P1"
+    },
+    {
+      "name": "eq0",
+      "width": 256,
+      "owner": "P0"
+    },
+    {
+      "name": "eq1",
+      "width": 256,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "flag_R",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "y0",
+      "width": 23,
+      "receiver": "P0"
+    },
+    {
+      "name": "K_z",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "E_z",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_hi_z",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_lo_z",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "flag_w0",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "flag_n1",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "w1",
+      "width": 4,
+      "receiver": "secret"
+    },
+    {
+      "name": "K_w",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "E_w",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_hi_w",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_lo_w",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "eq",
+      "width": 1,
+      "receiver": "both"
+    }
+  ]
+}

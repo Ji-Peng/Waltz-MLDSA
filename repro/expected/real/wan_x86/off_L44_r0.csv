@@ -1,0 +1,2 @@
+level,s,group_attempts,groups,bucket,triples_bytes,gmw_bytes,flags_bytes,tables_bytes,commits_bytes,coins_bytes,total_bytes,priced_bytes,spec_mb,cot_bits,triple_bits,triples_ms,gmw_ms,tables_ms,commits_ms,coins_ms,wall_ms,setup_bytes,keygen_bytes,keygen_ms,peak_rss_kb,storage_bytes_per_att_party,p0_peak_rss_kb,p1_peak_rss_kb,threads,p0_cpu_ms,p1_cpu_ms,role
+44,64,3,1,4,7328094.0,227370.7,789.3,1823777.3,251791.3,128.0,9631161.3,8586909.2,9.88,0.4032,156.71,2388.43,1701.54,453.79,56.98,36.77,4664.67,1855954,22701868,10049.31,462696,9184064,462696,0,1,2499.86,0.00,0

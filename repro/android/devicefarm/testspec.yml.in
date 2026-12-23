@@ -1,0 +1,80 @@
+version: 0.1
+
+# AWS Device Farm custom test environment specification for two-party ML-DSA
+# Android arm64-v8a benchmarks.
+#
+# Rendered parameters (substituted by make_package.sh; no runtime env required):
+#   target_server:   @SERVER_HOST@:@SERVER_PORT@
+#   seconds_budget:  @SECONDS_BUDGET@
+#   local_offline:   @LOCAL_OFFLINE@
+#   skip_local_sign: @SKIP_LOCAL_SIGN@
+#   local_sign_m:    @LOCAL_SIGN_M@
+#   remote_sign_m:   L44=@REMOTE_SIGN_M_44@ L65=@REMOTE_SIGN_M_65@ L87=@REMOTE_SIGN_M_87@ (timeout=@REMOTE_SIGN_TIMEOUT@s)
+#   remote_off_a44:  @REMOTE_OFF_ATTEMPTS_44@ (timeout=@REMOTE_OFF_TIMEOUT@s)
+
+android_test_host: amazon_linux_2023
+
+phases:
+  install:
+    commands:
+      - echo "=== Host environment ==="
+      - uname -a
+      - adb version
+      - ls -la "$DEVICEFARM_TEST_PACKAGE_PATH"
+      - ls -la "$DEVICEFARM_TEST_PACKAGE_PATH/bin"
+
+  pre_test:
+    commands:
+      - mkdir -p "$DEVICEFARM_LOG_DIR"
+      - echo "Device UDID = $DEVICEFARM_DEVICE_UDID"
+      - adb -s "$DEVICEFARM_DEVICE_UDID" wait-for-device
+      - adb -s "$DEVICEFARM_DEVICE_UDID" get-state
+
+  test:
+    commands:
+      - |
+        set -euo pipefail
+        ADB="adb -s $DEVICEFARM_DEVICE_UDID"
+        DEVICE_DIR="/data/local/tmp/tpc"
+
+        echo "=== Pushing arm64-v8a binaries to $DEVICE_DIR ==="
+        $ADB shell "rm -rf $DEVICE_DIR && mkdir -p $DEVICE_DIR/out $DEVICE_DIR/tmp"
+        for bin in bench_sign bench_offline test_online test_simd_kernels test_fips; do
+          $ADB push "$DEVICEFARM_TEST_PACKAGE_PATH/bin/$bin" "$DEVICE_DIR/$bin"
+        done
+        $ADB shell "chmod 0755 $DEVICE_DIR/bench_sign $DEVICE_DIR/bench_offline $DEVICE_DIR/test_online $DEVICE_DIR/test_simd_kernels $DEVICE_DIR/test_fips"
+        $ADB shell "ls -la $DEVICE_DIR"
+
+        echo "=== Recording device facts ==="
+        {
+          echo "timestamp_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "ro.product.manufacturer=$($ADB shell getprop ro.product.manufacturer | tr -d '\r')"
+          echo "ro.product.model=$($ADB shell getprop ro.product.model | tr -d '\r')"
+          echo "ro.soc.model=$($ADB shell getprop ro.soc.model | tr -d '\r')"
+          echo "ro.board.platform=$($ADB shell getprop ro.board.platform | tr -d '\r')"
+          echo "ro.hardware=$($ADB shell getprop ro.hardware | tr -d '\r')"
+          echo "ro.build.version.release=$($ADB shell getprop ro.build.version.release | tr -d '\r')"
+          echo "ro.build.version.sdk=$($ADB shell getprop ro.build.version.sdk | tr -d '\r')"
+          echo "ro.product.cpu.abi=$($ADB shell getprop ro.product.cpu.abi | tr -d '\r')"
+          echo "ro.product.cpu.abilist=$($ADB shell getprop ro.product.cpu.abilist | tr -d '\r')"
+          echo "uname=$($ADB shell uname -a | tr -d '\r')"
+          echo "nproc=$($ADB shell nproc | tr -d '\r')"
+          echo "--- MemTotal / MemAvailable ---"
+          $ADB shell "grep -E '^(MemTotal|MemAvailable):' /proc/meminfo" | tr -d '\r'
+          echo "--- CPU max frequencies (kHz) ---"
+          $ADB shell 'for f in /sys/devices/system/cpu/cpu[0-9]*/cpufreq/cpuinfo_max_freq; do [ -r "$f" ] && printf "%s: %s\n" "$f" "$(cat "$f")"; done' | tr -d '\r'
+          echo "--- /proc/cpuinfo ---"
+          $ADB shell "cat /proc/cpuinfo" | tr -d '\r'
+        } 2>&1 | tee "$DEVICEFARM_LOG_DIR/device_facts.txt"
+
+        echo "=== Running on-device local and remote benchmarks ==="
+        bash "$DEVICEFARM_TEST_PACKAGE_PATH/scripts/run_device_bench.sh" 2>&1 | tee "$DEVICEFARM_LOG_DIR/run_device_bench.log"
+
+  post_test:
+    commands:
+      - adb -s "$DEVICEFARM_DEVICE_UDID" shell "rm -rf /data/local/tmp/tpc" || true
+      - ls -la "$DEVICEFARM_LOG_DIR"
+      - ls -la "$DEVICEFARM_LOG_DIR/csv" || true
+
+artifacts:
+  - $DEVICEFARM_LOG_DIR

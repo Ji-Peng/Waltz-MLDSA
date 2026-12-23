@@ -1,0 +1,2 @@
+kind,device_model,soc,ram_gb,rtt_min_ms,rtt_avg_ms,link_description
+phone,Google Pixel 8a,Google Tensor G3,8,51.298,58.210,device lab phone (Wi-Fi) to cloud VM

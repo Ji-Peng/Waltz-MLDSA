@@ -1,0 +1,11 @@
+scheme,source,provenance,level,online_rounds,online_bytes_per_party_att,offline_mb_per_att_s40,offline_mb_per_att_s64,wan50_ms_per_att,wan50_ms_per_sig,exact_fips_law,security_model,helper_required,notes
+Trilithium,ePrint 2025/675 Table 2,quoted,44,14,95601,57.72,57.72,,,Yes (orig.),UC malicious (1-of-2),Trusted CRP,93.36 KiB/dir signer; 55.05 MiB CRP->server
+Trilithium,ePrint 2025/675 Table 2,quoted,65,14,125368,74.69,74.69,,,Yes (orig.),UC malicious (1-of-2),Trusted CRP,122.43 KiB/dir signer; 71.23 MiB CRP->server
+Trilithium,ePrint 2025/675 Table 2,quoted,87,14,168192,100.61,100.61,,,Yes (orig.),UC malicious (1-of-2),Trusted CRP,164.25 KiB/dir signer; 95.95 MiB CRP->server
+Mithril,ePrint 2026/013 Table 3 & Figs. 9-11,quoted,44,2 (+1 off.),5250,0.00001,,,,No (hyperball),Game TS-UF-0,No,10.5 KB per K=2 batch incl. offline commit
+Mithril,ePrint 2026/013 Table 3 & Figs. 9-11,quoted,65,2 (+1 off.),7633,0.00001,,,,No (hyperball),Game TS-UF-0,No,22.9 KB per K=3 batch incl. offline commit
+Mithril,ePrint 2026/013 Table 3 & Figs. 9-11,quoted,87,2 (+1 off.),10367,0.00001,,,,No (hyperball),Game TS-UF-0,No,31.1 KB per K=3 batch incl. offline commit
+Pebble,Silence Labs Tech Report 2026,quoted,44,2 (+1 off.),7088,0.00001,,,,No (discrete Gaussian),Game TS-UF-0,No,Within +35% of Mithril for 99% success
+Triptych_quoted,ePrint 2026/3084 Tables 6-7,quoted,44,4,300958,5.93,,110.0,467,No (noisy commit),Malicious (s=40),No (dealer in bench),Paper Table 6 excludes edaBits and DKG; Table 7 n=2 WAN 50ms/400Mbps seq. expected 0.467s/sig and 110.0ms median/att
+Triptych_quoted,ePrint 2026/3084 Tables 6-7,quoted,65,4,458558,8.15,,114,581,No (noisy commit),Malicious (s=40),No (dealer in bench),Paper Table 6 excludes edaBits and DKG; Table 7 n=2 WAN 50ms/400Mbps seq. expected 0.581s/sig
+Triptych_quoted,ePrint 2026/3084 Tables 6-7,quoted,87,4,563486,10.30,,117,451,No (noisy commit),Malicious (s=40),No (dealer in bench),Paper Table 6 excludes edaBits and DKG; Table 7 n=2 WAN 50ms/400Mbps seq. expected 0.451s/sig

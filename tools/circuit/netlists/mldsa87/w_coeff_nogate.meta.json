@@ -1,0 +1,67 @@
+{
+  "name": "w_coeff_nogate_l87",
+  "num_gates": 617,
+  "num_wires": 681,
+  "and_count": 179,
+  "xor_count": 332,
+  "inv_count": 106,
+  "and_depth": 92,
+  "phase_and_counts": {
+    "flag": 44,
+    "subq": 45,
+    "decompose": 22,
+    "u_from_w0": 18,
+    "cases": 19,
+    "thr": 15,
+    "alpha": 16
+  },
+  "inputs": [
+    {
+      "name": "w0_share",
+      "width": 23,
+      "owner": "P0"
+    },
+    {
+      "name": "n1_share",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "r0",
+      "width": 9,
+      "owner": "P0"
+    },
+    {
+      "name": "r1",
+      "width": 9,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "flag_w0",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "flag_n1",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "w1",
+      "width": 4,
+      "receiver": "secret"
+    },
+    {
+      "name": "K",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "alpha_low",
+      "width": 8,
+      "receiver": "secret"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "gate_inputs_l65",
+  "num_gates": 787,
+  "num_wires": 796,
+  "and_count": 37,
+  "xor_count": 748,
+  "inv_count": 2,
+  "and_depth": 4,
+  "phase_and_counts": {
+    "one_hot": 37
+  },
+  "inputs": [
+    {
+      "name": "alpha_low",
+      "width": 9,
+      "owner": "joint-random"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "E",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "U",
+      "width": 32,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_hi",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_lo",
+      "width": 32,
+      "receiver": "secret"
+    }
+  ]
+}

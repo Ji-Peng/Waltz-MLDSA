@@ -1,0 +1,41 @@
+{
+  "name": "thr_dir_z_l87",
+  "num_gates": 56,
+  "num_wires": 78,
+  "and_count": 15,
+  "xor_count": 29,
+  "inv_count": 12,
+  "and_depth": 8,
+  "phase_and_counts": {
+    "thr": 15
+  },
+  "inputs": [
+    {
+      "name": "u",
+      "width": 20,
+      "owner": "joint-random"
+    },
+    {
+      "name": "hi",
+      "width": 1,
+      "owner": "joint-random"
+    },
+    {
+      "name": "lo",
+      "width": 1,
+      "owner": "joint-random"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "thr",
+      "width": 8,
+      "receiver": "secret"
+    },
+    {
+      "name": "dir",
+      "width": 1,
+      "receiver": "secret"
+    }
+  ]
+}

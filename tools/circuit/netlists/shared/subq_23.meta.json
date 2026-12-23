@@ -1,0 +1,31 @@
+{
+  "name": "subq_23",
+  "num_gates": 232,
+  "num_wires": 278,
+  "and_count": 45,
+  "xor_count": 164,
+  "inv_count": 23,
+  "and_depth": 45,
+  "phase_and_counts": {
+    "subq": 45
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "width": 23,
+      "owner": "P0"
+    },
+    {
+      "name": "xp",
+      "width": 23,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "diff_mod_q",
+      "width": 23,
+      "receiver": "secret"
+    }
+  ]
+}

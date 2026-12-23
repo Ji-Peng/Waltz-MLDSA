@@ -1,0 +1,26 @@
+{
+  "name": "flag_23",
+  "num_gates": 38,
+  "num_wires": 61,
+  "and_count": 22,
+  "xor_count": 2,
+  "inv_count": 14,
+  "and_depth": 5,
+  "phase_and_counts": {
+    "flag": 22
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "width": 23,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "flag",
+      "width": 1,
+      "receiver": "both"
+    }
+  ]
+}

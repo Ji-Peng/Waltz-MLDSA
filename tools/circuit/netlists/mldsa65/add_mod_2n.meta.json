@@ -1,0 +1,31 @@
+{
+  "name": "add_mod_2n_l65",
+  "num_gates": 55,
+  "num_wires": 75,
+  "and_count": 9,
+  "xor_count": 46,
+  "inv_count": 0,
+  "and_depth": 9,
+  "phase_and_counts": {
+    "add_mod_2n": 9
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "width": 10,
+      "owner": "P0"
+    },
+    {
+      "name": "y",
+      "width": 10,
+      "owner": "P0"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sum",
+      "width": 10,
+      "receiver": "secret"
+    }
+  ]
+}

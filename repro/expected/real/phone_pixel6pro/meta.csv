@@ -1,0 +1,2 @@
+kind,device_model,soc,ram_gb,rtt_min_ms,rtt_avg_ms,link_description
+phone,Google Pixel 6 Pro,Google Tensor,12,53.326,59.493,device lab phone (Wi-Fi) to cloud VM

@@ -1,0 +1,29 @@
+# C / C++ / CMake build artifacts
+*.d
+*.o
+*.ko
+*.obj
+*.elf
+*.a
+*.so
+*.so.*
+*.dylib
+*.exe
+*.out
+*.dSYM/
+*.dwo
+build/
+build-*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Generated benchmark results
+results/*
+!results/README.md

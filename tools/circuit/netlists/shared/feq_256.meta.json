@@ -1,0 +1,31 @@
+{
+  "name": "feq_256",
+  "num_gates": 769,
+  "num_wires": 1281,
+  "and_count": 255,
+  "xor_count": 258,
+  "inv_count": 256,
+  "and_depth": 8,
+  "phase_and_counts": {
+    "feq": 255
+  },
+  "inputs": [
+    {
+      "name": "x0",
+      "width": 256,
+      "owner": "P0"
+    },
+    {
+      "name": "x1",
+      "width": 256,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "equal",
+      "width": 1,
+      "receiver": "both"
+    }
+  ]
+}

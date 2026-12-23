@@ -1,0 +1,71 @@
+{
+  "name": "z_coeff_l87",
+  "num_gates": 795,
+  "num_wires": 856,
+  "and_count": 140,
+  "xor_count": 566,
+  "inv_count": 89,
+  "and_depth": 45,
+  "phase_and_counts": {
+    "flag": 22,
+    "subq": 45,
+    "cases": 20,
+    "thr": 15,
+    "alpha": 16,
+    "one_hot": 22
+  },
+  "inputs": [
+    {
+      "name": "ubar",
+      "width": 20,
+      "owner": "joint-random"
+    },
+    {
+      "name": "R",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "r0",
+      "width": 9,
+      "owner": "P0"
+    },
+    {
+      "name": "r1",
+      "width": 9,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "flag_R",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "y0",
+      "width": 23,
+      "receiver": "P0"
+    },
+    {
+      "name": "K",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "E",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_hi",
+      "width": 16,
+      "receiver": "secret"
+    },
+    {
+      "name": "T_lo",
+      "width": 16,
+      "receiver": "secret"
+    }
+  ]
+}

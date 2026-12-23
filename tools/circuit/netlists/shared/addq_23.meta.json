@@ -1,0 +1,31 @@
+{
+  "name": "addq_23",
+  "num_gates": 265,
+  "num_wires": 311,
+  "and_count": 67,
+  "xor_count": 173,
+  "inv_count": 25,
+  "and_depth": 45,
+  "phase_and_counts": {
+    "addq": 67
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "width": 23,
+      "owner": "P0"
+    },
+    {
+      "name": "xp",
+      "width": 23,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sum_mod_q",
+      "width": 23,
+      "receiver": "secret"
+    }
+  ]
+}

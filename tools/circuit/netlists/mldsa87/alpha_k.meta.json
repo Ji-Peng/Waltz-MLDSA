@@ -1,0 +1,46 @@
+{
+  "name": "alpha_k_l87",
+  "num_gates": 89,
+  "num_wires": 116,
+  "and_count": 16,
+  "xor_count": 73,
+  "inv_count": 0,
+  "and_depth": 8,
+  "phase_and_counts": {
+    "alpha": 16
+  },
+  "inputs": [
+    {
+      "name": "r0",
+      "width": 9,
+      "owner": "P0"
+    },
+    {
+      "name": "r1",
+      "width": 9,
+      "owner": "P1"
+    },
+    {
+      "name": "thr",
+      "width": 8,
+      "owner": "joint-random"
+    },
+    {
+      "name": "dir",
+      "width": 1,
+      "owner": "joint-random"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "alpha",
+      "width": 9,
+      "receiver": "secret"
+    },
+    {
+      "name": "K",
+      "width": 1,
+      "receiver": "secret"
+    }
+  ]
+}

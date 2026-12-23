@@ -1,0 +1,2734 @@
+{
+  "shared": {
+    "flag_23": {
+      "name": "flag_23",
+      "num_gates": 38,
+      "num_wires": 61,
+      "and_count": 22,
+      "xor_count": 2,
+      "inv_count": 14,
+      "and_depth": 5,
+      "phase_and_counts": {
+        "flag": 22
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "width": 23,
+          "owner": "P1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flag",
+          "width": 1,
+          "receiver": "both"
+        }
+      ]
+    },
+    "subq_23": {
+      "name": "subq_23",
+      "num_gates": 232,
+      "num_wires": 278,
+      "and_count": 45,
+      "xor_count": 164,
+      "inv_count": 23,
+      "and_depth": 45,
+      "phase_and_counts": {
+        "subq": 45
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "width": 23,
+          "owner": "P0"
+        },
+        {
+          "name": "xp",
+          "width": 23,
+          "owner": "P1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diff_mod_q",
+          "width": 23,
+          "receiver": "secret"
+        }
+      ]
+    },
+    "addq_23": {
+      "name": "addq_23",
+      "num_gates": 265,
+      "num_wires": 311,
+      "and_count": 67,
+      "xor_count": 173,
+      "inv_count": 25,
+      "and_depth": 45,
+      "phase_and_counts": {
+        "addq": 67
+      },
+      "inputs": [
+        {
+          "name": "x",
+          "width": 23,
+          "owner": "P0"
+        },
+        {
+          "name": "xp",
+          "width": 23,
+          "owner": "P1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sum_mod_q",
+          "width": 23,
+          "receiver": "secret"
+        }
+      ]
+    },
+    "feq_256": {
+      "name": "feq_256",
+      "num_gates": 769,
+      "num_wires": 1281,
+      "and_count": 255,
+      "xor_count": 258,
+      "inv_count": 256,
+      "and_depth": 8,
+      "phase_and_counts": {
+        "feq": 255
+      },
+      "inputs": [
+        {
+          "name": "x0",
+          "width": 256,
+          "owner": "P0"
+        },
+        {
+          "name": "x1",
+          "width": 256,
+          "owner": "P1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equal",
+          "width": 1,
+          "receiver": "both"
+        }
+      ]
+    }
+  },
+  "levels": {
+    "44": {
+      "decompose_u": {
+        "name": "decompose_u_l44",
+        "num_gates": 311,
+        "num_wires": 334,
+        "and_count": 70,
+        "xor_count": 178,
+        "inv_count": 63,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "decompose": 53,
+          "u_from_w0": 17
+        },
+        "inputs": [
+          {
+            "name": "w",
+            "width": 23,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "w1",
+            "width": 6,
+            "receiver": "secret"
+          },
+          {
+            "name": "u",
+            "width": 18,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_z": {
+        "name": "cases_z_l44",
+        "num_gates": 58,
+        "num_wires": 76,
+        "and_count": 18,
+        "xor_count": 21,
+        "inv_count": 19,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "cases": 18
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 18,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_w": {
+        "name": "cases_w_l44",
+        "num_gates": 59,
+        "num_wires": 77,
+        "and_count": 18,
+        "xor_count": 22,
+        "inv_count": 19,
+        "and_depth": 10,
+        "phase_and_counts": {
+          "cases": 18
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 18,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_z": {
+        "name": "thr_dir_z_l44",
+        "num_gates": 57,
+        "num_wires": 77,
+        "and_count": 15,
+        "xor_count": 29,
+        "inv_count": 13,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "thr": 15
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 18,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 8,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_w": {
+        "name": "thr_dir_w_l44",
+        "num_gates": 57,
+        "num_wires": 77,
+        "and_count": 15,
+        "xor_count": 29,
+        "inv_count": 13,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "thr": 15
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 18,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 8,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "alpha_k": {
+        "name": "alpha_k_l44",
+        "num_gates": 89,
+        "num_wires": 116,
+        "and_count": 16,
+        "xor_count": 73,
+        "inv_count": 0,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "thr",
+            "width": 8,
+            "owner": "joint-random"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "alpha",
+            "width": 9,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "gate_inputs": {
+        "name": "gate_inputs_l44",
+        "num_gates": 349,
+        "num_wires": 357,
+        "and_count": 22,
+        "xor_count": 325,
+        "inv_count": 2,
+        "and_depth": 3,
+        "phase_and_counts": {
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "U",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "add_mod_2n": {
+        "name": "add_mod_2n_l44",
+        "num_gates": 49,
+        "num_wires": 67,
+        "and_count": 8,
+        "xor_count": 41,
+        "inv_count": 0,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "add_mod_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "y",
+            "width": 9,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sum",
+            "width": 9,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff_nogate": {
+        "name": "z_coeff_nogate_l44",
+        "num_gates": 462,
+        "num_wires": 521,
+        "and_count": 116,
+        "xor_count": 258,
+        "inv_count": 88,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 18,
+          "thr": 15,
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 18,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff_nogate": {
+        "name": "w_coeff_nogate_l44",
+        "num_gates": 764,
+        "num_wires": 828,
+        "and_count": 208,
+        "xor_count": 411,
+        "inv_count": 145,
+        "and_depth": 98,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 53,
+          "u_from_w0": 17,
+          "cases": 18,
+          "thr": 15,
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 6,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff": {
+        "name": "z_coeff_l44",
+        "num_gates": 786,
+        "num_wires": 845,
+        "and_count": 138,
+        "xor_count": 558,
+        "inv_count": 90,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 18,
+          "thr": 15,
+          "alpha": 16,
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 18,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff": {
+        "name": "w_coeff_l44",
+        "num_gates": 1088,
+        "num_wires": 1152,
+        "and_count": 230,
+        "xor_count": 711,
+        "inv_count": 147,
+        "and_depth": 98,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 53,
+          "u_from_w0": 17,
+          "cases": 18,
+          "thr": 15,
+          "alpha": 16,
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 6,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "c_kg_keygen": {
+        "name": "c_kg_keygen_l44",
+        "num_gates": 263,
+        "num_wires": 298,
+        "and_count": 63,
+        "xor_count": 146,
+        "inv_count": 54,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 2,
+          "flag": 22,
+          "subq": 30,
+          "encode": 1,
+          "sub_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 3,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "valid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 9,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "c_kg_import": {
+        "name": "c_kg_import_l44",
+        "num_gates": 262,
+        "num_wires": 297,
+        "and_count": 63,
+        "xor_count": 146,
+        "inv_count": 53,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 2,
+          "flag": 22,
+          "subq": 30,
+          "encode": 1,
+          "sub_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 3,
+            "owner": "P0"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "invalid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 9,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "level_template": {
+        "name": "level_template_l44",
+        "num_gates": 2641,
+        "num_wires": 3276,
+        "and_count": 623,
+        "xor_count": 1525,
+        "inv_count": 493,
+        "and_depth": 98,
+        "phase_and_counts": {
+          "z_coeff": 116,
+          "z_one_hot": 22,
+          "w_coeff": 208,
+          "w_one_hot": 22,
+          "feq": 255
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 18,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rz0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "rz1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rw0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "rw1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "eq0",
+            "width": 256,
+            "owner": "P0"
+          },
+          {
+            "name": "eq1",
+            "width": 256,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K_z",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 6,
+            "receiver": "secret"
+          },
+          {
+            "name": "K_w",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "eq",
+            "width": 1,
+            "receiver": "both"
+          }
+        ]
+      }
+    },
+    "65": {
+      "decompose_u": {
+        "name": "decompose_u_l65",
+        "num_gates": 165,
+        "num_wires": 188,
+        "and_count": 40,
+        "xor_count": 99,
+        "inv_count": 26,
+        "and_depth": 36,
+        "phase_and_counts": {
+          "decompose": 22,
+          "u_from_w0": 18
+        },
+        "inputs": [
+          {
+            "name": "w",
+            "width": 23,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "u",
+            "width": 19,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_z": {
+        "name": "cases_z_l65",
+        "num_gates": 65,
+        "num_wires": 85,
+        "and_count": 20,
+        "xor_count": 23,
+        "inv_count": 22,
+        "and_depth": 10,
+        "phase_and_counts": {
+          "cases": 20
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 20,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_w": {
+        "name": "cases_w_l65",
+        "num_gates": 62,
+        "num_wires": 81,
+        "and_count": 19,
+        "xor_count": 22,
+        "inv_count": 21,
+        "and_depth": 11,
+        "phase_and_counts": {
+          "cases": 19
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 19,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_z": {
+        "name": "thr_dir_z_l65",
+        "num_gates": 61,
+        "num_wires": 83,
+        "and_count": 17,
+        "xor_count": 28,
+        "inv_count": 16,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "thr": 17
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 9,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_w": {
+        "name": "thr_dir_w_l65",
+        "num_gates": 61,
+        "num_wires": 82,
+        "and_count": 17,
+        "xor_count": 28,
+        "inv_count": 16,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "thr": 17
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 19,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 9,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "alpha_k": {
+        "name": "alpha_k_l65",
+        "num_gates": 100,
+        "num_wires": 130,
+        "and_count": 18,
+        "xor_count": 82,
+        "inv_count": 0,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "alpha": 18
+        },
+        "inputs": [
+          {
+            "name": "r0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 10,
+            "owner": "P1"
+          },
+          {
+            "name": "thr",
+            "width": 9,
+            "owner": "joint-random"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "alpha",
+            "width": 10,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "gate_inputs": {
+        "name": "gate_inputs_l65",
+        "num_gates": 787,
+        "num_wires": 796,
+        "and_count": 37,
+        "xor_count": 748,
+        "inv_count": 2,
+        "and_depth": 4,
+        "phase_and_counts": {
+          "one_hot": 37
+        },
+        "inputs": [
+          {
+            "name": "alpha_low",
+            "width": 9,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "U",
+            "width": 32,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 32,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "add_mod_2n": {
+        "name": "add_mod_2n_l65",
+        "num_gates": 55,
+        "num_wires": 75,
+        "and_count": 9,
+        "xor_count": 46,
+        "inv_count": 0,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "add_mod_2n": 9
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "y",
+            "width": 10,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sum",
+            "width": 10,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff_nogate": {
+        "name": "z_coeff_nogate_l65",
+        "num_gates": 487,
+        "num_wires": 550,
+        "and_count": 122,
+        "xor_count": 273,
+        "inv_count": 92,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 20,
+          "thr": 17,
+          "alpha": 18
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 9,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff_nogate": {
+        "name": "w_coeff_nogate_l65",
+        "num_gates": 634,
+        "num_wires": 700,
+        "and_count": 183,
+        "xor_count": 338,
+        "inv_count": 113,
+        "and_depth": 95,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 22,
+          "u_from_w0": 18,
+          "cases": 19,
+          "thr": 17,
+          "alpha": 18
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 9,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff": {
+        "name": "z_coeff_l65",
+        "num_gates": 1232,
+        "num_wires": 1295,
+        "and_count": 159,
+        "xor_count": 979,
+        "inv_count": 94,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 20,
+          "thr": 17,
+          "alpha": 18,
+          "one_hot": 37
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 32,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff": {
+        "name": "w_coeff_l65",
+        "num_gates": 1379,
+        "num_wires": 1445,
+        "and_count": 220,
+        "xor_count": 1044,
+        "inv_count": 115,
+        "and_depth": 95,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 22,
+          "u_from_w0": 18,
+          "cases": 19,
+          "thr": 17,
+          "alpha": 18,
+          "one_hot": 37
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 32,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "c_kg_keygen": {
+        "name": "c_kg_keygen_l65",
+        "num_gates": 349,
+        "num_wires": 386,
+        "and_count": 75,
+        "xor_count": 206,
+        "inv_count": 68,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 3,
+          "encode": 1,
+          "flag": 22,
+          "subq": 40,
+          "sub_2n": 9
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 4,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "valid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 10,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "c_kg_import": {
+        "name": "c_kg_import_l65",
+        "num_gates": 348,
+        "num_wires": 385,
+        "and_count": 75,
+        "xor_count": 206,
+        "inv_count": 67,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 3,
+          "encode": 1,
+          "flag": 22,
+          "subq": 40,
+          "sub_2n": 9
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 4,
+            "owner": "P0"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 10,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "invalid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 10,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "level_template": {
+        "name": "level_template_l65",
+        "num_gates": 3378,
+        "num_wires": 4019,
+        "and_count": 634,
+        "xor_count": 2279,
+        "inv_count": 465,
+        "and_depth": 95,
+        "phase_and_counts": {
+          "z_coeff": 122,
+          "z_one_hot": 37,
+          "w_coeff": 183,
+          "w_one_hot": 37,
+          "feq": 255
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rz0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "rz1",
+            "width": 10,
+            "owner": "P1"
+          },
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rw0",
+            "width": 10,
+            "owner": "P0"
+          },
+          {
+            "name": "rw1",
+            "width": 10,
+            "owner": "P1"
+          },
+          {
+            "name": "eq0",
+            "width": 256,
+            "owner": "P0"
+          },
+          {
+            "name": "eq1",
+            "width": 256,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K_z",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_z",
+            "width": 32,
+            "receiver": "secret"
+          },
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K_w",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_w",
+            "width": 32,
+            "receiver": "secret"
+          },
+          {
+            "name": "eq",
+            "width": 1,
+            "receiver": "both"
+          }
+        ]
+      }
+    },
+    "87": {
+      "decompose_u": {
+        "name": "decompose_u_l87",
+        "num_gates": 165,
+        "num_wires": 188,
+        "and_count": 40,
+        "xor_count": 99,
+        "inv_count": 26,
+        "and_depth": 36,
+        "phase_and_counts": {
+          "decompose": 22,
+          "u_from_w0": 18
+        },
+        "inputs": [
+          {
+            "name": "w",
+            "width": 23,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "u",
+            "width": 19,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_z": {
+        "name": "cases_z_l87",
+        "num_gates": 62,
+        "num_wires": 82,
+        "and_count": 20,
+        "xor_count": 23,
+        "inv_count": 19,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "cases": 20
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 20,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "cases_w": {
+        "name": "cases_w_l87",
+        "num_gates": 60,
+        "num_wires": 79,
+        "and_count": 19,
+        "xor_count": 23,
+        "inv_count": 18,
+        "and_depth": 9,
+        "phase_and_counts": {
+          "cases": 19
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 19,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "hi",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_z": {
+        "name": "thr_dir_z_l87",
+        "num_gates": 56,
+        "num_wires": 78,
+        "and_count": 15,
+        "xor_count": 29,
+        "inv_count": 12,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "thr": 15
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 8,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "thr_dir_w": {
+        "name": "thr_dir_w_l87",
+        "num_gates": 56,
+        "num_wires": 77,
+        "and_count": 15,
+        "xor_count": 29,
+        "inv_count": 12,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "thr": 15
+        },
+        "inputs": [
+          {
+            "name": "u",
+            "width": 19,
+            "owner": "joint-random"
+          },
+          {
+            "name": "hi",
+            "width": 1,
+            "owner": "joint-random"
+          },
+          {
+            "name": "lo",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "thr",
+            "width": 8,
+            "receiver": "secret"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "alpha_k": {
+        "name": "alpha_k_l87",
+        "num_gates": 89,
+        "num_wires": 116,
+        "and_count": 16,
+        "xor_count": 73,
+        "inv_count": 0,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "thr",
+            "width": 8,
+            "owner": "joint-random"
+          },
+          {
+            "name": "dir",
+            "width": 1,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "alpha",
+            "width": 9,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "gate_inputs": {
+        "name": "gate_inputs_l87",
+        "num_gates": 349,
+        "num_wires": 357,
+        "and_count": 22,
+        "xor_count": 325,
+        "inv_count": 2,
+        "and_depth": 3,
+        "phase_and_counts": {
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "owner": "joint-random"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "U",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "add_mod_2n": {
+        "name": "add_mod_2n_l87",
+        "num_gates": 49,
+        "num_wires": 67,
+        "and_count": 8,
+        "xor_count": 41,
+        "inv_count": 0,
+        "and_depth": 8,
+        "phase_and_counts": {
+          "add_mod_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "x",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "y",
+            "width": 9,
+            "owner": "P0"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sum",
+            "width": 9,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff_nogate": {
+        "name": "z_coeff_nogate_l87",
+        "num_gates": 471,
+        "num_wires": 532,
+        "and_count": 118,
+        "xor_count": 266,
+        "inv_count": 87,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 20,
+          "thr": 15,
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff_nogate": {
+        "name": "w_coeff_nogate_l87",
+        "num_gates": 617,
+        "num_wires": 681,
+        "and_count": 179,
+        "xor_count": 332,
+        "inv_count": 106,
+        "and_depth": 92,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 22,
+          "u_from_w0": 18,
+          "cases": 19,
+          "thr": 15,
+          "alpha": 16
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "alpha_low",
+            "width": 8,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "z_coeff": {
+        "name": "z_coeff_l87",
+        "num_gates": 795,
+        "num_wires": 856,
+        "and_count": 140,
+        "xor_count": 566,
+        "inv_count": 89,
+        "and_depth": 45,
+        "phase_and_counts": {
+          "flag": 22,
+          "subq": 45,
+          "cases": 20,
+          "thr": 15,
+          "alpha": 16,
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "w_coeff": {
+        "name": "w_coeff_l87",
+        "num_gates": 941,
+        "num_wires": 1005,
+        "and_count": 201,
+        "xor_count": 632,
+        "inv_count": 108,
+        "and_depth": 92,
+        "phase_and_counts": {
+          "flag": 44,
+          "subq": 45,
+          "decompose": 22,
+          "u_from_w0": 18,
+          "cases": 19,
+          "thr": 15,
+          "alpha": 16,
+          "one_hot": 22
+        },
+        "inputs": [
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "r0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "r1",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo",
+            "width": 16,
+            "receiver": "secret"
+          }
+        ]
+      },
+      "c_kg_keygen": {
+        "name": "c_kg_keygen_l87",
+        "num_gates": 263,
+        "num_wires": 298,
+        "and_count": 63,
+        "xor_count": 146,
+        "inv_count": 54,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 2,
+          "flag": 22,
+          "subq": 30,
+          "encode": 1,
+          "sub_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 3,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "valid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 9,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "c_kg_import": {
+        "name": "c_kg_import_l87",
+        "num_gates": 262,
+        "num_wires": 297,
+        "and_count": 63,
+        "xor_count": 146,
+        "inv_count": 53,
+        "and_depth": 30,
+        "phase_and_counts": {
+          "validity": 2,
+          "flag": 22,
+          "subq": 30,
+          "encode": 1,
+          "sub_2n": 8
+        },
+        "inputs": [
+          {
+            "name": "t_prime",
+            "width": 3,
+            "owner": "P0"
+          },
+          {
+            "name": "R_q",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "R_n",
+            "width": 9,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "invalid",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_Rq",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "s0_q",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "s0_n",
+            "width": 9,
+            "receiver": "P0"
+          }
+        ]
+      },
+      "level_template": {
+        "name": "level_template_l87",
+        "num_gates": 2503,
+        "num_wires": 3140,
+        "and_count": 596,
+        "xor_count": 1454,
+        "inv_count": 453,
+        "and_depth": 92,
+        "phase_and_counts": {
+          "z_coeff": 118,
+          "z_one_hot": 22,
+          "w_coeff": 179,
+          "w_one_hot": 22,
+          "feq": 255
+        },
+        "inputs": [
+          {
+            "name": "ubar",
+            "width": 20,
+            "owner": "joint-random"
+          },
+          {
+            "name": "R",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rz0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "rz1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "w0_share",
+            "width": 23,
+            "owner": "P0"
+          },
+          {
+            "name": "n1_share",
+            "width": 23,
+            "owner": "P1"
+          },
+          {
+            "name": "rw0",
+            "width": 9,
+            "owner": "P0"
+          },
+          {
+            "name": "rw1",
+            "width": 9,
+            "owner": "P1"
+          },
+          {
+            "name": "eq0",
+            "width": 256,
+            "owner": "P0"
+          },
+          {
+            "name": "eq1",
+            "width": 256,
+            "owner": "P1"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "flag_R",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "y0",
+            "width": 23,
+            "receiver": "P0"
+          },
+          {
+            "name": "K_z",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_z",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "flag_w0",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "flag_n1",
+            "width": 1,
+            "receiver": "both"
+          },
+          {
+            "name": "w1",
+            "width": 4,
+            "receiver": "secret"
+          },
+          {
+            "name": "K_w",
+            "width": 1,
+            "receiver": "secret"
+          },
+          {
+            "name": "E_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_hi_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "T_lo_w",
+            "width": 16,
+            "receiver": "secret"
+          },
+          {
+            "name": "eq",
+            "width": 1,
+            "receiver": "both"
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "44": {
+      "level": 44,
+      "name": "ML-DSA-44",
+      "num_z": 1024,
+      "num_w": 1024,
+      "num_gates": 2048,
+      "z_phases": {
+        "flag": 22,
+        "subq": 45,
+        "cases": 18,
+        "thr": 15,
+        "alpha": 16
+      },
+      "w_phases": {
+        "flag": 44,
+        "subq": 45,
+        "decompose": 53,
+        "u_from_w0": 17,
+        "cases": 18,
+        "thr": 15,
+        "alpha": 16
+      },
+      "z_coeff_ands": 116,
+      "z_coeff_budget": 135,
+      "w_coeff_ands": 208,
+      "w_coeff_budget": 274,
+      "cpre_ands": 331776,
+      "cpre_budget": 418816,
+      "onehot_per_gate": 22,
+      "onehot_per_gate_budget": 22,
+      "onehot_total": 45056,
+      "onehot_total_budget": 45056,
+      "feq_ands": 255,
+      "feq_budget": 255,
+      "attempt_total": 377087,
+      "attempt_budget": 464127,
+      "keygen_coeff_ands": 63,
+      "keygen_coeff_budget": 110,
+      "keygen_phases": {
+        "validity": 2,
+        "flag": 22,
+        "subq": 30,
+        "encode": 1,
+        "sub_2n": 8
+      },
+      "keygen_total": 129024
+    },
+    "65": {
+      "level": 65,
+      "name": "ML-DSA-65",
+      "num_z": 1280,
+      "num_w": 1536,
+      "num_gates": 2816,
+      "z_phases": {
+        "flag": 22,
+        "subq": 45,
+        "cases": 20,
+        "thr": 17,
+        "alpha": 18
+      },
+      "w_phases": {
+        "flag": 44,
+        "subq": 45,
+        "decompose": 22,
+        "u_from_w0": 18,
+        "cases": 19,
+        "thr": 17,
+        "alpha": 18
+      },
+      "z_coeff_ands": 122,
+      "z_coeff_budget": 143,
+      "w_coeff_ands": 183,
+      "w_coeff_budget": 224,
+      "cpre_ands": 437248,
+      "cpre_budget": 527104,
+      "onehot_per_gate": 37,
+      "onehot_per_gate_budget": 37,
+      "onehot_total": 104192,
+      "onehot_total_budget": 104192,
+      "feq_ands": 255,
+      "feq_budget": 255,
+      "attempt_total": 541695,
+      "attempt_budget": 631551,
+      "keygen_coeff_ands": 75,
+      "keygen_coeff_budget": 110,
+      "keygen_phases": {
+        "validity": 3,
+        "encode": 1,
+        "flag": 22,
+        "subq": 40,
+        "sub_2n": 9
+      },
+      "keygen_total": 211200
+    },
+    "87": {
+      "level": 87,
+      "name": "ML-DSA-87",
+      "num_z": 1792,
+      "num_w": 2048,
+      "num_gates": 3840,
+      "z_phases": {
+        "flag": 22,
+        "subq": 45,
+        "cases": 20,
+        "thr": 15,
+        "alpha": 16
+      },
+      "w_phases": {
+        "flag": 44,
+        "subq": 45,
+        "decompose": 22,
+        "u_from_w0": 18,
+        "cases": 19,
+        "thr": 15,
+        "alpha": 16
+      },
+      "z_coeff_ands": 118,
+      "z_coeff_budget": 139,
+      "w_coeff_ands": 179,
+      "w_coeff_budget": 220,
+      "cpre_ands": 578048,
+      "cpre_budget": 699648,
+      "onehot_per_gate": 22,
+      "onehot_per_gate_budget": 22,
+      "onehot_total": 84480,
+      "onehot_total_budget": 84480,
+      "feq_ands": 255,
+      "feq_budget": 255,
+      "attempt_total": 662783,
+      "attempt_budget": 784383,
+      "keygen_coeff_ands": 63,
+      "keygen_coeff_budget": 110,
+      "keygen_phases": {
+        "validity": 2,
+        "flag": 22,
+        "subq": 30,
+        "encode": 1,
+        "sub_2n": 8
+      },
+      "keygen_total": 241920
+    }
+  }
+}

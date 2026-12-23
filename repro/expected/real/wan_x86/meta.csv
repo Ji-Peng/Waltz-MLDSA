@@ -1,0 +1,2 @@
+kind,device_model,soc,ram_gb,rtt_min_ms,rtt_avg_ms,link_description
+vm_wan,x86-64 cloud VM,x86-64,,50.495,50.512,"cloud VM to cloud VM, about 2,000 km"

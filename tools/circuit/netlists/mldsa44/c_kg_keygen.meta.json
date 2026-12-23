@@ -1,0 +1,55 @@
+{
+  "name": "c_kg_keygen_l44",
+  "num_gates": 263,
+  "num_wires": 298,
+  "and_count": 63,
+  "xor_count": 146,
+  "inv_count": 54,
+  "and_depth": 30,
+  "phase_and_counts": {
+    "validity": 2,
+    "flag": 22,
+    "subq": 30,
+    "encode": 1,
+    "sub_2n": 8
+  },
+  "inputs": [
+    {
+      "name": "t_prime",
+      "width": 3,
+      "owner": "joint-random"
+    },
+    {
+      "name": "R_q",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "R_n",
+      "width": 9,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "valid",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "flag_Rq",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "s0_q",
+      "width": 23,
+      "receiver": "P0"
+    },
+    {
+      "name": "s0_n",
+      "width": 9,
+      "receiver": "P0"
+    }
+  ]
+}

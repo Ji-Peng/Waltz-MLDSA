@@ -1,0 +1,60 @@
+{
+  "name": "z_coeff_nogate_l65",
+  "num_gates": 487,
+  "num_wires": 550,
+  "and_count": 122,
+  "xor_count": 273,
+  "inv_count": 92,
+  "and_depth": 45,
+  "phase_and_counts": {
+    "flag": 22,
+    "subq": 45,
+    "cases": 20,
+    "thr": 17,
+    "alpha": 18
+  },
+  "inputs": [
+    {
+      "name": "ubar",
+      "width": 20,
+      "owner": "joint-random"
+    },
+    {
+      "name": "R",
+      "width": 23,
+      "owner": "P1"
+    },
+    {
+      "name": "r0",
+      "width": 10,
+      "owner": "P0"
+    },
+    {
+      "name": "r1",
+      "width": 10,
+      "owner": "P1"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "flag_R",
+      "width": 1,
+      "receiver": "both"
+    },
+    {
+      "name": "y0",
+      "width": 23,
+      "receiver": "P0"
+    },
+    {
+      "name": "K",
+      "width": 1,
+      "receiver": "secret"
+    },
+    {
+      "name": "alpha_low",
+      "width": 9,
+      "receiver": "secret"
+    }
+  ]
+}
